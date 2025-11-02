@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>View Note - Just Note It</title>
+  <link href="https://fonts.googleapis.com/css2?family=Shadows+Into+Light&display=swap" rel="stylesheet">
+  <style>
+    body {
+      background: #fff9db;
+      color: #333;
+      font-family: 'Shadows Into Light', cursive;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+      margin: 0;
+    }
+    .note-container {
+      background: white;
+      border-radius: 10px;
+      box-shadow: 0 3px 10px rgba(0,0,0,0.2);
+      width: 70%;
+      max-width: 800px;
+      padding: 25px;
+    }
+    .actions {
+      display: flex;
+      justify-content: center;
+      gap: 15px;
+      margin-top: 20px;
+    }
+    .actions a {
+      text-decoration: none;
+      background: #007bff;
+      color: white;
+      padding: 10px 20px;
+      border-radius: 6px;
+    }
+  </style>
+</head>
+<body>
+  <div class="note-container">
+    <h1>📝 View Note</h1>
+    <div>{{ note.content }}</div>
+    <div class="actions">
+      <a href="{{ url_for('edit_note', note_id=note.id) }}">✏️ Edit</a>
+      <a href="{{ url_for('dashboard') }}">⬅️ Back</a>
+    </div>
+  </div>
+</body>
+</html>

@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>{{ 'Edit Note' if note else 'Add New Note' }} - Just Note It</title>
+  <link href="https://fonts.googleapis.com/css2?family=Shadows+Into+Light&display=swap" rel="stylesheet">
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <style>
+    :root{
+      --bg-color: #fff9db;
+      --text-color: #333;
+      --card-bg: #ffffff;
+      --border-color: #ccc;
+      --accent-green: #28a745;
+      --button-color: #007bff;
+    }
+
+    body.dark-mode {
+      --bg-color: #121212;
+      --text-color: #e6e6e6;
+      --card-bg: #1f1f1f;
+      --border-color: #333;
+      --accent-green: #33cc66;
+      --button-color: #3399ff;
+    }
+
+    /* page */
+    html,body{height:100%;margin:0;padding:0}
+    body{
+      background-color:var(--bg-color);
+      color:var(--text-color);
+      font-family: 'Shadows Into Light', cursive;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      transition:background-color .25s ease,color .25s ease;
+    }
+
+    /* container */
+    .container{
+      width:90%;
+      max-width:900px;
+      background:var(--card-bg);
+      border-radius:12px;
+      box-shadow:0 6px 20px rgba(0,0,0,0.15);
+      border:1px solid rgba(0,0,0,0.06);
+      padding:28px;
+      box-sizing:border-box;
+      position:relative;
+    }
+    body.dark-mode .container{
+      border:1px solid var(--border-color);
+      box-shadow:0 6px 20px rgba(0,0,0,0.35);
+    }
+
+    h1{
+      margin:0 0 14px 0;
+      text-align:center;
+      font-size:28px;
+      color:var(--text-color);
+    }
+
+    form{width:100%}
+    textarea{
+      width:100%;
+      min-height:340px;
+      padding:14px;
+      box-sizing:border-box;
+      font-size:16px;
+      border-radius:8px;
+      border:1px solid var(--border-color);
+      background:var(--card-bg);
+      color:var(--text-color);
+      resize:vertical;
+      transition:background .2s,color .2s,border-color .2s;
+    }
+    textarea:focus{outline:none;border-color:var(--button-color)}
+
+    .actions{
+      margin-top:18px;
+      display:flex;
+      justify-content:flex-end;
+      gap:12px;
+      align-items:center;
+    }
+
+    .btn{
+      padding:10px 18px;
+      border-radius:8px;
+      border:0;
+      cursor:pointer;
+      font-weight:600;
+      font-family:inherit;
+    }
+
+    .btn-save{
+      background:var(--accent-green);
+      color:#fff;
+    }
+    .btn-save:hover{filter:brightness(.95)}
+
+    .btn-cancel{
+      background:#6c757d;
+      color:#fff;
+    }
+
+    .back-link{
+      display:inline-block;
+      margin-top:12px;
+      color:var(--button-color);
+      text-decoration:none;
+      font-weight:bold;
+    }
+
+    /* theme toggle */
+    .theme-toggle{
+      position:absolute;
+      right:18px;
+      top:18px;
+      background:none;
+      border:none;
+      color:var(--text-color);
+      cursor:pointer;
+      font-size:20px;
+      padding:6px;
+    }
+
+    @media (max-width:640px){
+      .container{padding:18px}
+      textarea{min-height:260px}
+    }
+  </style>
+</head>
+<body>
+  <div class="container" role="main">
+    <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme">🌙</button>
+
+    <h1>{{ '✏️ Edit Note' if note else 'Add New Note' }}</h1>
+
+    <form method="POST" action="{{ url_for('edit_note', note_id=note.id) if note else url_for('add_note') }}">
+      <textarea name="content" placeholder="Write your note here..." required>{{ note.content if note else '' }}</textarea>
+
+      <div class="actions">
+        <a href="{{ url_for('dashboard') }}" class="btn btn-cancel" style="text-decoration:none;display:inline-flex;align-items:center;justify-content:center;">⬅ Back</a>
+        <button type="submit" class="btn btn-save">💾 Save Note</button>
+      </div>
+    </form>
+  </div>
+
+  <script>
+    // Apply theme on load from localStorage
+    (function(){
+      const themeToggle = document.getElementById('themeToggle');
+      const current = localStorage.getItem('theme');
+      if(current === 'dark'){
+        document.body.classList.add('dark-mode');
+        themeToggle.textContent = '☀️';
+      } else {
+        themeToggle.textContent = '🌙';
+      }
+
+      // toggle handler
+      themeToggle.addEventListener('click', function(){
+        const isDark = document.body.classList.toggle('dark-mode');
+        localStorage.setItem('theme', isDark ? 'dark' : 'light');
+        themeToggle.textContent = isDark ? '☀️' : '🌙';
+      });
+    })();
+  </script>
+</body>
+</html>

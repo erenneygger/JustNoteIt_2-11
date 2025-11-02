@@ -1,0 +1,86 @@
+body.light-bg {
+    background-color: #fff8dc;
+    color: black;
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+}
+
+.header, .footer {
+    background-color: #d3d3d3;
+    padding: 15px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.header h1 {
+    margin: 0;
+}
+
+.header-right input {
+    padding: 5px;
+    margin-right: 10px;
+}
+
+.icon-btn {
+    background: none;
+    border: none;
+    font-size: 1.5em;
+}
+
+.footer {
+    text-align: center;
+}
+
+.container {
+    display: flex;
+    padding: 20px;
+}
+
+.sidebar {
+    width: 200px;
+    padding-right: 20px;
+    border-right: 1px solid grey;
+    display: flex;
+    flex-direction: column;
+}
+
+.sidebar a {
+    text-decoration: none;
+    margin: 10px 0;
+    color: black;
+    font-weight: bold;
+}
+
+.notes {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-left: 20px;
+}
+
+.note {
+    width: 200px;
+    height: 150px;
+    background: white;
+    border: 1px solid grey;
+    padding: 10px;
+    box-shadow: 2px 2px 5px rgba(0,0,0,0.1);
+    position: relative;
+}
+
+.note-icons {
+    position: absolute;
+    bottom: 10px;
+    right: 10px;
+}
+
+.btn {
+    padding: 10px 20px;
+    margin: 10px;
+    background-color: #d3d3d3;
+    border: none;
+    cursor: pointer;
+    font-weight: bold;
+}

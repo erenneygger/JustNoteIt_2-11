@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Just Note It - Login / Sign Up</title>
+
+  <!-- Google Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Shadows+Into+Light&display=swap" rel="stylesheet">
+
+  <!-- Toastify -->
+  <script src="https://cdn.jsdelivr.net/npm/toastify-js"></script>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/toastify-js/src/toastify.min.css">
+
+  <style>
+    :root {
+      --bg: #fff9db;
+      --text: #333;
+      --card: #fff;
+      --border: #ccc;
+      --blue: #007bff;
+      --green: #28a745;
+    }
+
+    body.dark-mode {
+      --bg: #1c1c1c;
+      --text: #eaeaea;
+      --card: #2c2c2c;
+      --border: #555;
+      --blue: #3399ff;
+      --green: #33cc66;
+    }
+
+    body {
+      margin: 0;
+      background-color: var(--bg);
+      font-family: 'Shadows Into Light', cursive;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      color: var(--text);
+      transition: background 0.3s ease, color 0.3s ease;
+    }
+
+    .container {
+      background: var(--card);
+      padding: 30px 40px;
+      border-radius: 12px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+      width: 380px;
+      transition: transform 0.3s ease;
+    }
+
+    .container:hover {
+      transform: scale(1.02);
+    }
+
+    h1 {
+      margin-top: 0;
+      text-align: center;
+      color: var(--text);
+    }
+
+    form {
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+    }
+
+    input[type="text"], input[type="password"] {
+      padding: 10px;
+      font-size: 1rem;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      background: var(--bg);
+      color: var(--text);
+      width: 100%;
+    }
+
+    input:focus {
+      outline: 2px solid var(--blue);
+    }
+
+    .password-wrapper {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .password-wrapper input {
+      width: 100%;
+      padding-right: 35px;
+    }
+
+    .toggle-password {
+      position: absolute;
+      right: 10px;
+      cursor: pointer;
+      color: var(--text);
+      font-size: 1.1rem;
+      user-select: none;
+    }
+
+    .buttons {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      align-items: center;
+    }
+
+    button {
+      flex: 1;
+      padding: 10px;
+      font-size: 1rem;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      color: white;
+      background-color: var(--blue);
+      transition: background 0.3s;
+    }
+
+    button:hover {
+      background-color: #0056b3;
+    }
+
+    button[name="action"][value="signup"] {
+      background-color: var(--green);
+    }
+
+    button[name="action"][value="signup"]:hover {
+      background-color: #1e7e34;
+    }
+
+    .signup-fields {
+      display: none;
+      flex-direction: column;
+      gap: 15px;
+    }
+
+    .theme-toggle {
+      position: absolute;
+      top: 20px;
+      right: 20px;
+      font-size: 1.5rem;
+      background: none;
+      border: none;
+      color: var(--text);
+      cursor: pointer;
+      transition: transform 0.3s;
+    }
+
+    .theme-toggle:hover {
+      transform: rotate(25deg);
+    }
+  </style>
+</head>
+
+<body>
+  <button class="theme-toggle" id="themeToggle">🌙</button>
+
+  <div class="container">
+    <h1>Just Note It</h1>
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+        {% for category, message in messages %}
+          <script>
+            Toastify({
+              text: "{{ message }}",
+              duration: 3000,
+              gravity: "top",
+              position: "center",
+              backgroundColor: "{{ 'linear-gradient(to right, #28a745, #218838)' if category == 'success' else 'linear-gradient(to right, #dc3545, #c82333)' }}"
+            }).showToast();
+          </script>
+        {% endfor %}
+      {% endif %}
+    {% endwith %}
+
+    <form method="POST" action="{{ url_for('home') }}" onsubmit="return validateForm()">
+      <input type="text" name="username" placeholder="Username" required autocomplete="username" />
+
+      <div class="password-wrapper">
+        <input type="password" id="password" name="password" placeholder="Password" required autocomplete="current-password" />
+        <span class="toggle-password" onclick="togglePassword('password', this)">👁️</span>
+      </div>
+
+      <div class="signup-fields">
+        <div class="password-wrapper">
+          <input type="password" id="password_confirm" name="password_confirm" placeholder="Confirm Password" />
+          <span class="toggle-password" onclick="togglePassword('password_confirm', this)">👁️</span>
+        </div>
+        <input type="text" name="full_name" placeholder="Full Name (for greeting)" />
+      </div>
+
+      <div class="buttons">
+        <button type="submit" name="action" value="signin" id="signinBtn">Sign In</button>
+        <button type="submit" name="action" value="signup" id="signupBtn">Sign Up</button>
+      </div>
+    </form>
+  </div>
+
+  <script>
+    // Password toggle
+    function togglePassword(id, el) {
+      const field = document.getElementById(id);
+      if (field.type === "password") {
+        field.type = "text";
+        el.textContent = "🙈";
+      } else {
+        field.type = "password";
+        el.textContent = "👁️";
+      }
+    }
+
+    // Form validation
+    function validateForm() {
+      const action = document.activeElement.value;
+      if (action === "signup") {
+        const pwd = document.getElementById('password').value;
+        const confirm = document.getElementById('password_confirm').value;
+        if (pwd !== confirm) {
+          Toastify({
+            text: "Passwords do not match!",
+            duration: 3000,
+            gravity: "top",
+            position: "center",
+            backgroundColor: "linear-gradient(to right, #dc3545, #c82333)"
+          }).showToast();
+          return false;
+        }
+      }
+      return true;
+    }
+
+    // Toggle between signup and signin
+    function toggleSignupFields(showSignup) {
+      const signupFields = document.querySelector('.signup-fields');
+      const signinBtn = document.getElementById('signinBtn');
+      const signupBtn = document.getElementById('signupBtn');
+
+      if (showSignup) {
+        signupFields.style.display = 'flex';
+        signinBtn.style.display = 'none';  // hide sign in button
+        signupBtn.textContent = 'Create Account';
+      } else {
+        signupFields.style.display = 'none';
+        signinBtn.style.display = 'inline-block'; // show again
+        signupBtn.textContent = 'Sign Up';
+      }
+    }
+
+    window.onload = () => {
+      const signupBtn = document.getElementById('signupBtn');
+      const signinBtn = document.getElementById('signinBtn');
+
+      // Clicking Sign Up switches mode
+      signupBtn.addEventListener('click', (e) => {
+        if (signupBtn.textContent === 'Sign Up') {
+          e.preventDefault();
+          toggleSignupFields(true);
+        }
+      });
+
+      // Clicking Sign In returns to login mode
+      signinBtn.addEventListener('click', (e) => {
+        toggleSignupFields(false);
+      });
+    };
+
+    // Theme toggle
+    const themeToggle = document.getElementById('themeToggle');
+    const currentTheme = localStorage.getItem('theme');
+    if (currentTheme === 'dark') {
+      document.body.classList.add('dark-mode');
+      themeToggle.textContent = '☀️';
+    }
+    themeToggle.addEventListener('click', () => {
+      document.body.classList.toggle('dark-mode');
+      const isDark = document.body.classList.contains('dark-mode');
+      themeToggle.textContent = isDark ? '☀️' : '🌙';
+      localStorage.setItem('theme', isDark ? 'dark' : 'light');
+    });
+  </script>
+</body>
+</html>
